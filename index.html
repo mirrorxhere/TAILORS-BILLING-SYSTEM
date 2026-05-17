@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tailor Billing Website</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Used to convert normal bill into JPG image -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+
+<body>
+
+<header class="top-header">
+    <div>
+        <h1>TAILORS BILLING SYSTEM</h1>
+        <p>Professional billing website for tailoring shops</p>
+    </div>
+</header>
+
+<main class="main-layout">
+
+    <!-- LEFT SIDE: ITEMS LIST -->
+    <section class="panel items-panel">
+
+        <div class="panel-title">
+            <h2>ITEMS</h2>
+            <p>Select items to add in bill</p>
+        </div>
+
+        <div class="search-box">
+            <input 
+                type="text" 
+                id="itemSearch" 
+                placeholder="Search item like saree, blouse, incuts..."
+            >
+        </div>
+
+        <div class="items-grid" id="itemsGrid"></div>
+
+    </section>
+
+    <!-- RIGHT SIDE: LIVE BILL -->
+    <section class="panel bill-panel">
+
+        <div class="panel-title">
+            <h2>Live Bill</h2>
+            <p>Edit quantity and rate anytime</p>
+        </div>
+
+        <!-- CUSTOMER DETAILS -->
+        <div class="customer-grid">
+
+            <div class="input-group">
+                <label>Customer Name</label>
+                <input 
+                    type="text" 
+                    id="customerName" 
+                    placeholder="Enter customer name"
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Mobile Number</label>
+                <input 
+                    type="text" 
+                    id="customerPhone" 
+                    placeholder="Enter mobile number"
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Bill No</label>
+                <input type="text" id="billNo">
+            </div>
+
+            <div class="input-group">
+                <label>Date</label>
+                <input type="date" id="billDate">
+            </div>
+
+        </div>
+
+        <!-- LIVE EDITABLE BILL TABLE -->
+        <div class="editable-bill-box">
+            <table class="editable-table">
+
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody id="editableBillBody">
+                    <tr>
+                        <td colspan="5" class="empty-cart">No items added</td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <!-- DISCOUNT AND ADVANCE -->
+        <div class="extra-box">
+
+            <div class="input-group">
+                <label>Discount</label>
+                <input 
+                    type="number" 
+                    id="discountInput" 
+                    value="0" 
+                    min="0"
+                >
+            </div>
+
+            <div class="input-group">
+                <label>Advance Paid</label>
+                <input 
+                    type="number" 
+                    id="advanceInput" 
+                    value="0" 
+                    min="0"
+                >
+            </div>
+
+        </div>
+
+        <!-- LIVE TOTAL -->
+        <div class="total-box">
+
+            <div>
+                <span>Subtotal</span>
+                <strong id="subtotalText">₹0.00</strong>
+            </div>
+
+            <div>
+                <span>Discount</span>
+                <strong id="discountText">₹0.00</strong>
+            </div>
+
+            <div>
+                <span>Grand Total</span>
+                <strong id="grandTotalText">₹0.00</strong>
+            </div>
+
+            <div>
+                <span>Advance</span>
+                <strong id="advanceText">₹0.00</strong>
+            </div>
+
+            <div class="balance-line">
+                <span>Balance</span>
+                <strong id="balanceText">₹0.00</strong>
+            </div>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="action-buttons">
+            <button class="finish-btn" id="finishBtn">
+                Finish & Create Bill JPG
+            </button>
+
+            <button class="print-btn" id="printBtn">
+                Print Bill
+            </button>
+
+            <button class="reset-btn" id="resetBtn">
+                Reset Bill
+            </button>
+        </div>
+
+        <!-- GENERATED JPG PREVIEW -->
+        <div class="download-area hidden" id="downloadArea">
+            <h3>Generated Bill Image</h3>
+            <img id="generatedBillImage" alt="Generated bill image">
+            <a id="downloadBtn" class="download-btn" download="tailor-bill.jpg">
+                Download JPG
+            </a>
+        </div>
+
+        <!-- NORMAL BILL DESIGN FOR JPG DOWNLOAD -->
+        <div class="bill-paper" id="billPaper">
+
+            <div class="bill-shop-header">
+                <h2>TAILOR</h2>
+                <p>Professional Tailoring & Alterations</p>
+                <p>Pillaiyappampalayam, Annur, Coimbatore</p>
+            </div>
+
+            <div class="bill-details">
+
+                <div>
+                    <p><b>Customer:</b> <span id="previewCustomerName">-</span></p>
+                    <p><b>Phone:</b> <span id="previewCustomerPhone">-</span></p>
+                </div>
+
+                <div>
+                    <p><b>Bill No:</b> <span id="previewBillNo">-</span></p>
+                    <p><b>Date:</b> <span id="previewBillDate">-</span></p>
+                </div>
+
+            </div>
+
+            <table class="preview-table">
+
+                <thead>
+                    <tr>
+                        <th>S.No</th>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody id="previewBillBody">
+                    <tr>
+                        <td colspan="5">No items added</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <div class="preview-total-box">
+                <p>
+                    <span>Subtotal:</span> 
+                    <b id="previewSubtotal">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Discount:</span> 
+                    <b id="previewDiscount">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Grand Total:</span> 
+                    <b id="previewGrandTotal">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Advance:</span> 
+                    <b id="previewAdvance">₹0.00</b>
+                </p>
+
+                <p class="preview-balance">
+                    <span>Balance:</span> 
+                    <b id="previewBalance">₹0.00</b>
+                </p>
+            </div>
+
+            <div class="bill-footer">
+                <p>Thank you for choosing Tailors</p>
+                <p>Goods once stitched cannot be returned. Please check measurements before delivery.</p>
+            </div>
+
+        </div>
+
+        <!-- 80MM THERMAL PRINT BILL -->
+        <div class="thermal-bill" id="thermalBill">
+
+            <div class="thermal-shop">
+                <h2>TAILOR</h2>
+                <p>Professional Tailoring & Alterations</p>
+                <p>Pillaiyappampalayam, Annur, Coimbatore</p>
+            </div>
+
+            <div class="thermal-line"></div>
+
+            <div class="thermal-info">
+                <p><b>Bill No:</b> <span id="thermalBillNo">-</span></p>
+                <p><b>Date:</b> <span id="thermalBillDate">-</span></p>
+                <p><b>Name:</b> <span id="thermalCustomerName">-</span></p>
+                <p><b>Phone:</b> <span id="thermalCustomerPhone">-</span></p>
+            </div>
+
+            <div class="thermal-line"></div>
+
+            <table class="thermal-table">
+
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Rate</th>
+                        <th>Amt</th>
+                    </tr>
+                </thead>
+
+                <tbody id="thermalBillBody">
+                    <tr>
+                        <td colspan="4">No items</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+            <div class="thermal-line"></div>
+
+            <div class="thermal-total">
+                <p>
+                    <span>Subtotal</span> 
+                    <b id="thermalSubtotal">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Discount</span> 
+                    <b id="thermalDiscount">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Grand Total</span> 
+                    <b id="thermalGrandTotal">₹0.00</b>
+                </p>
+
+                <p>
+                    <span>Advance</span> 
+                    <b id="thermalAdvance">₹0.00</b>
+                </p>
+
+                <p class="thermal-balance">
+                    <span>Balance</span> 
+                    <b id="thermalBalance">₹0.00</b>
+                </p>
+            </div>
+
+            <div class="thermal-line"></div>
+
+            <div class="thermal-footer">
+                <p>Thank You!</p>
+                <p>Please check measurements before delivery.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="items.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
